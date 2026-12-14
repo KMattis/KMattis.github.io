@@ -21,10 +21,10 @@
   <title>Klaus Mattis, Mathematician</title>
 
   <!-- Meta Description -->
-  <meta name="description" content="Official website of Klaus Mattis, a PhD student at JGU Mainz specializing in motivic homotopy theory, higher categories, and algebraic K-theory. View publications, talks, and academic profile.">
+  <meta name="description" content="Klaus Mattis works on motivic homotopy theory, higher categories, and algebraic K-theory. Publications, preprints, talks, and CV.">
 
   <!-- Optional Meta Keywords -->
-  <meta name="keywords" content="Motivic Homotopy Theory, Algebraic K-Theory, Higher Categories, Mathematics, PhD Student, JGU Mainz">
+  <meta name="keywords" content="Motivic Homotopy Theory, Algebraic K-Theory, Higher Categories, Mathematics, University of Regensburg">
 
   <!-- Viewport for Responsive Design -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -37,156 +37,185 @@
   >
   <style>
     :root {
-      /* Color Palette */
-      --primary-color: #b85633;  /* Vibrant Indigo/Blue */
-      --primary-hover: #481e1d;  /* Slightly darker Indigo */
-      --secondary-color: #bdcc78; /* Amber/Orange accent */
-      --text-color: #2f2f2f;     /* Dark Gray for main text */
-      --bg-color: #fafafa;       /* Very Light Gray for background */
-      --white: #fff;
-      --light-gray: #f0f0f0;
-      --transition-speed: 0.3s;
+      --background: #fcfaf6;
+      --text: #282724;
+      --muted: #625e57;
+      --accent: #9c422b;
+      --accent-hover: #6d2c1c;
+      --rule: #ded8ce;
+      --heading-font: Georgia, serif;
     }
 
     body {
       margin: 0;
-      padding: 0;
-      font-family: 'Roboto', sans-serif;
-      background-color: var(--bg-color);
-      color: var(--text-color);
+      background: var(--background);
+      color: var(--text);
+      font-family: Roboto, sans-serif;
       line-height: 1.6;
     }
 
     .main {
-      max-width: 1000px;
-      margin: 5% auto;
-      padding: 20px;
-      background-color: var(--white);
-      border-radius: 8px;
-      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      max-width: 52rem;
+      margin-inline: auto;
+      padding: clamp(2.5rem, 8vw, 6rem) clamp(1.25rem, 5vw, 3rem) 4rem;
+      overflow-wrap: anywhere;
     }
 
-    .floating {
-      background-color: var(--white);
-      padding: 15px;
-      margin-bottom: 20px;
-      border-radius: 8px;
-      border: 1px solid #e0e0e0;
-      transition: background-color var(--transition-speed);
+    .site-header {
+      padding-bottom: 1.75rem;
+      border-bottom: 1px solid var(--rule);
     }
-    .floating:hover {
-      background-color: var(--light-gray);
+
+    h1,
+    h2 {
+      margin: 0;
+      font-family: var(--heading-font);
+      font-weight: 400;
+      line-height: 1.15;
     }
 
     h1 {
-      text-align: center;
-      font-weight: 700;
-      margin-bottom: 10px;
-      color: var(--primary-color);
+      font-size: clamp(2.75rem, 8vw, 4.5rem);
     }
 
     h2 {
-      font-size: 1.6em;
-      color: var(--primary-color);
-      margin-top: 40px;
-      border-bottom: 2px solid var(--primary-color);
-      padding-bottom: 10px;
+      margin-bottom: 1rem;
+      font-size: clamp(1.65rem, 4vw, 2.25rem);
     }
 
-    p, ul, li {
-      font-size: 1.05em;
+    .affiliation {
+      margin: 0.65rem 0 1rem;
+      color: var(--muted);
+      font-size: 1.125rem;
     }
 
-    a {
-      color: var(--primary-color);
-      text-decoration: none;
-      transition: color var(--transition-speed);
+    .bio {
+      max-width: 65ch;
     }
-    a:hover {
-      color: var(--primary-hover);
+
+    .bio p {
+      margin: 0 0 0.6rem;
+    }
+
+    .contact-links,
+    .paper-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      column-gap: 1rem;
+      row-gap: 0.15rem;
+    }
+
+    .contact-links {
+      margin-top: 1rem;
+    }
+
+    .site-section {
+      margin-top: clamp(2.25rem, 6vw, 3.5rem);
+    }
+
+    a,
+    .abstract-toggle {
+      color: var(--accent);
       text-decoration: underline;
+      text-underline-offset: 0.18em;
     }
 
-    /* Research Interests Collapsible */
-    .research-collapsible {
-      background: var(--secondary-color);
-      border: none;
-      border-radius: 5px;
-      width: 100%;
-      text-align: left;
-      color: #fff;
-      padding: 12px;
-      font-size: 1em;
-      font-weight: 500;
-      cursor: pointer;
-      margin-bottom: 10px;
-      transition: background var(--transition-speed);
-    }
-    .research-collapsible:hover,
-    .research-collapsible.active {
-      background: #90b831; /* Slightly lighter shade of orange */
-    }
-    .research-content {
-      display: none;
-      padding: 10px 15px;
-      background-color: #e8f7c7; /* a light background contrasting the orange */
-      border: 1px solid #f1d8c2;
-      border-radius: 5px;
-      margin-bottom: 10px;
-      font-size: 0.95em;
+    a:hover,
+    .abstract-toggle:hover {
+      color: var(--accent-hover);
     }
 
-    /* Paper Collapsible buttons */
-    .paper-collapsible {
-      background-color: var(--secondary-color);
-      color: #000000;
+    a:focus-visible,
+    .abstract-toggle:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .paper-list,
+    .talk-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .paper-list > li,
+    .talk-list > li {
+      padding-block: 0.85rem;
+    }
+
+    .paper-list > li + li,
+    .talk-list > li + li {
+      border-top: 1px solid var(--rule);
+    }
+
+    .paper-title {
+      margin: 0;
+      font-size: 1.075rem;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+
+    .paper-meta {
+      margin: 0.15rem 0 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .paper-links {
+      margin-top: 0.25rem;
+      font-size: 0.95rem;
+    }
+
+    .abstract-toggle {
+      padding: 0;
+      border: 0;
+      background: transparent;
+      font: inherit;
       cursor: pointer;
-      padding: 15px;
-      width: 100%;
-      border: none;
-      text-align: left;
-      font-size: 16px;
-      border-radius: 5px;
-      transition: background-color var(--transition-speed);
-      margin-top: 10px;
     }
-    .paper-collapsible:hover,
-    .paper-collapsible.active {
-      background-color: #90b831;
-    }
+
     .paper-content {
-      padding: 10px 20px;
-      display: none;
-      background-color: #e8f7c7; /* Very Light orange */
-      font-size: 14px;
-      border: 1px solid #ddd;
-      border-radius: 5px;
-      margin-top: 10px;
+      max-width: 70ch;
+      margin-top: 0.75rem;
+      padding-inline-start: 0.9rem;
+      border-inline-start: 2px solid var(--rule);
+      overflow-x: auto;
     }
 
-    /* Target the table using a class for specificity */
-    .styled-talks-table th,
-    .styled-talks-table td {
-      vertical-align: top; /* Align content to the top */
+    .paper-content p {
+      margin: 0;
     }
 
-    /* Keep the non-wrapping style for the first column */
-    .styled-talks-table .date-column {
-      white-space: nowrap;
+    .talk-list > li {
+      display: grid;
+      grid-template-columns: 6rem minmax(0, 3fr) minmax(0, 2fr);
+      gap: 0.25rem 1rem;
+      line-height: 1.45;
     }
 
-    /* Mobile Styles */
-    @media screen and (max-width: 768px) {
-      .main {
-        margin: 10% auto;
-        padding: 10px;
+    .talk-date {
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .talk-title {
+      font-weight: 500;
+    }
+
+    .talk-venue {
+      color: var(--muted);
+    }
+
+    @media (max-width: 640px) {
+      .talk-list > li {
+        grid-template-columns: 5.25rem minmax(0, 1fr);
+        column-gap: 0.65rem;
       }
-      h2 {
-        font-size: 1.3em;
-      }
-      .paper-collapsible {
-        font-size: 14px;
-        padding: 10px;
+
+      .talk-venue {
+        grid-column: 2;
       }
     }
   </style>
@@ -194,48 +223,40 @@
 
 <body>
 
-  <div class="main">
-    <!-- Page Title / Name -->
-    <h1>Klaus Mattis</h1>
+  <main class="main">
+    <header class="site-header">
+      <h1>Klaus Mattis</h1>
+      <p class="affiliation">Postdoc in mathematics · University of Regensburg · from January 2027</p>
+      <div class="bio">
+        <p>At Regensburg, I will be in the research groups of
+           <a href="https://hoyois.app.uni-regensburg.de/">Marc Hoyois</a>,
+           <a href="https://cisinski.app.uni-regensburg.de/">Denis-Charles Cisinski</a>, and
+           <a href="https://florianstrunk.de/">Florian Strunk</a>.
+        </p>
+        <p>I completed my PhD at JGU Mainz under the supervision of
+           <a href="http://tom-bachmann.com">Tom Bachmann</a>.
+        </p>
+        <p>My research interests include unstable and stable motivic homotopy theory, higher categories and \(\infty\)-topoi, synthetic deformations of categories, algebraic \(K\)-theory, and algebraic geometry in characteristic \(p\).</p>
+      </div>
+      <div class="contact-links">
+        <a href="cv.pdf">CV</a>
+        <a href="mailto:klaus.mattis@uni-mainz.de">Email</a>
+      </div>
+    </header>
 
-    <!-- Basic Info -->
-    <div class="floating">
-      <p>Starting in January 2027, I will be a postdoc at the University of Regensburg in the research groups of
-         <a href="https://hoyois.app.uni-regensburg.de/">Marc Hoyois</a>,
-         <a href="https://cisinski.app.uni-regensburg.de/">Denis-Charles Cisinski</a>, and
-         <a href="https://florianstrunk.de/">Florian Strunk</a>.
-      </p>
-      <p>I completed my PhD at JGU Mainz under the supervision of
-         <a href="http://tom-bachmann.com">Tom Bachmann</a>.
-      </p>
-      <p>For more information, consult my <a href="cv.pdf">CV</a>.</p>
-      <p>You can reach me via mail at <a href="mailto:klaus.mattis@uni-mainz.de">klaus.mattis@uni-mainz.de</a>.</p>
-    </div>
-
-    <!-- Research Interests with collapsibles linking to Wikipedia -->
-    <div class="floating">
-      <h2>Research Interests</h2>
-      <ul>
-        <li>Unstable and stable motivic homotopy theory</li>
-        <li>Higher categories and \(\infty\)-topoi</li>
-        <li>Synthetic deformations of categories</li>
-        <li>Algebraic \(K\)-theory</li>
-        <li>Characteristic \(p\) algebraic geometry</li>
-      </ul>
-    </div>
-
-    <!-- Work Section -->
-    <div class="floating">
-      <h2>Publications</h2>
-      <ul>
+    <section class="site-section" aria-labelledby="publications">
+      <h2 id="publications">Publications</h2>
+      <ul class="paper-list" role="list">
         <li>
-          <button class="paper-collapsible">
-            The derived \(\infty\)-category of Frobenius modules (joint with Timo Weiß)
-            <a href="https://arxiv.org/abs/2510.23267">(Arxiv)</a>
-            <a href="./papers/derivedfrobenius.pdf">(PDF)</a>
-            <a href="https://doi.org/10.1016/j.jalgebra.2026.06.032">(Journal of Algebra)</a>
-          </button>
-          <div class="paper-content">
+          <h3 class="paper-title">The derived \(\infty\)-category of Frobenius modules</h3>
+          <p class="paper-meta">With Timo Weiß · Journal of Algebra</p>
+          <div class="paper-links">
+            <a href="https://arxiv.org/abs/2510.23267">arXiv</a>
+            <a href="./papers/derivedfrobenius.pdf">PDF</a>
+            <a href="https://doi.org/10.1016/j.jalgebra.2026.06.032">Journal</a>
+            <button type="button" class="abstract-toggle" aria-controls="abstract-derivedfrobenius" aria-expanded="false" hidden>Abstract</button>
+          </div>
+          <div class="paper-content" id="abstract-derivedfrobenius">
             <p>
                We prove that for \(X\) a quasi-compact \(\mathbb{F}_p\)-scheme with affine diagonal (e.g.\ \(X\) quasi-compact 
               and separated) there is a t-exact equivalence 
@@ -250,13 +271,15 @@
           </div>
         </li>
         <li>
-          <button class="paper-collapsible">
-            Unstable arithmetic fracture squares in \(\infty\)-topoi
-            <a href="https://arxiv.org/abs/2404.18618">(Arxiv)</a>
-            <a href="./papers/fracturesquares.pdf">(PDF)</a>
-            <a href="https://rdcu.be/e0nTV">(Journal of Homotopy and Related Structures)</a>
-          </button>
-          <div class="paper-content">
+          <h3 class="paper-title">Unstable arithmetic fracture squares in \(\infty\)-topoi</h3>
+          <p class="paper-meta">Journal of Homotopy and Related Structures</p>
+          <div class="paper-links">
+            <a href="https://arxiv.org/abs/2404.18618">arXiv</a>
+            <a href="./papers/fracturesquares.pdf">PDF</a>
+            <a href="https://rdcu.be/e0nTV">Journal</a>
+            <button type="button" class="abstract-toggle" aria-controls="abstract-fracturesquares" aria-expanded="false" hidden>Abstract</button>
+          </div>
+          <div class="paper-content" id="abstract-fracturesquares">
             <p>
               We show that for a large class of \(\infty\)-topoi
               there exist unstable arithmetic fracture squares,
@@ -267,14 +290,16 @@
             </p>
           </div>
         </li>
-         <li>
-          <button class="paper-collapsible">
-            The derived \(\infty\)-category of Cartier modules (joint with Timo Weiß)
-            <a href="https://arxiv.org/abs/2410.17102">(Arxiv)</a>
-            <a href="./papers/derivedcartier.pdf">(PDF)</a>
-            <a href="https://doi.org/10.1016/j.jpaa.2025.108150">(Journal of Pure and Applied Algebra)</a>
-          </button>
-          <div class="paper-content">
+        <li>
+          <h3 class="paper-title">The derived \(\infty\)-category of Cartier modules</h3>
+          <p class="paper-meta">With Timo Weiß · Journal of Pure and Applied Algebra</p>
+          <div class="paper-links">
+            <a href="https://arxiv.org/abs/2410.17102">arXiv</a>
+            <a href="./papers/derivedcartier.pdf">PDF</a>
+            <a href="https://doi.org/10.1016/j.jpaa.2025.108150">Journal</a>
+            <button type="button" class="abstract-toggle" aria-controls="abstract-derivedcartier" aria-expanded="false" hidden>Abstract</button>
+          </div>
+          <div class="paper-content" id="abstract-derivedcartier">
             <p>
               For an endofunctor \(F\colon\mathcal{C}\to\mathcal{C}\) on an 
               (\(\infty\)-)category \(\mathcal{C}\) we define the \(\infty\)-category 
@@ -290,15 +315,20 @@
           </div>
         </li>
       </ul>
-      <h2>Preprints</h2>
-      <ul>
+    </section>
+
+    <section class="site-section" aria-labelledby="preprints">
+      <h2 id="preprints">Preprints</h2>
+      <ul class="paper-list" role="list">
         <li>
-          <button class="paper-collapsible">
-            The \(6\frac{1}{2}\)-functor formalism of Cartier modules (joint with Timo Weiß)
-            <a href="https://arxiv.org/abs/2610.40200">(Arxiv)</a>
-            <a href="./papers/cartier6ff.pdf">(PDF)</a>
-          </button>
-          <div class="paper-content">
+          <h3 class="paper-title">The \(6\frac{1}{2}\)-functor formalism of Cartier modules</h3>
+          <p class="paper-meta">With Timo Weiß</p>
+          <div class="paper-links">
+            <a href="https://arxiv.org/abs/2610.40200">arXiv</a>
+            <a href="./papers/cartier6ff.pdf">PDF</a>
+            <button type="button" class="abstract-toggle" aria-controls="abstract-cartier6ff" aria-expanded="false" hidden>Abstract</button>
+          </div>
+          <div class="paper-content" id="abstract-cartier6ff">
             <p>
               Let \(p\) be a prime. We construct a coherent formalism of geometric operations on Cartier modules
               with coefficients in ind-coherent sheaves on noetherian derived \(\mathbb{F}_p\)-schemes. For such a scheme \(X\),
@@ -317,12 +347,14 @@
           </div>
         </li>
         <li>
-          <button class="paper-collapsible">
-            Nilpotence of \(\eta\) in étale motivic spectra (joint with <a href="https://swann.tubach.fr">Swann Tubach</a>)
-            <a href="https://arxiv.org/abs/2511.09476">(Arxiv)</a>
-            <a href="./papers/eta-nilpotent.pdf">(PDF)</a>
-          </button>
-          <div class="paper-content">
+          <h3 class="paper-title">Nilpotence of \(\eta\) in étale motivic spectra</h3>
+          <p class="paper-meta">With <a href="https://swann.tubach.fr">Swann Tubach</a></p>
+          <div class="paper-links">
+            <a href="https://arxiv.org/abs/2511.09476">arXiv</a>
+            <a href="./papers/eta-nilpotent.pdf">PDF</a>
+            <button type="button" class="abstract-toggle" aria-controls="abstract-eta-nilpotent" aria-expanded="false" hidden>Abstract</button>
+          </div>
+          <div class="paper-content" id="abstract-eta-nilpotent">
             <p>
               We show that every object of the stable étale motivic homotopy category over any scheme is \(\eta\)-complete. 
               In some cases we show that in fact the fourth power of \(\eta\) is null, whereas the third power of \(\eta\) is always nonvanishing, 
@@ -334,12 +366,14 @@
           </div>
         </li>
         <li>
-          <button class="paper-collapsible">
-            Monadic resolutions for generalized spaces (joint with <a href="http://tom-bachmann.com">Tom Bachmann</a> and <a href="https://anton-engelmann.com">Anton Engelmann</a>)
-            <a href="https://arxiv.org/abs/2511.07064">(Arxiv)</a>
-            <a href="./papers/monadic.pdf">(PDF)</a>
-          </button>
-          <div class="paper-content">
+          <h3 class="paper-title">Monadic resolutions for generalized spaces</h3>
+          <p class="paper-meta">With <a href="http://tom-bachmann.com">Tom Bachmann</a> and <a href="https://anton-engelmann.com">Anton Engelmann</a></p>
+          <div class="paper-links">
+            <a href="https://arxiv.org/abs/2511.07064">arXiv</a>
+            <a href="./papers/monadic.pdf">PDF</a>
+            <button type="button" class="abstract-toggle" aria-controls="abstract-monadic" aria-expanded="false" hidden>Abstract</button>
+          </div>
+          <div class="paper-content" id="abstract-monadic">
             <p>
               We extend the work of Bousfield and Kan on monadic resolutions of spaces to
               \(\infty\)-topoi, with applications to genuine \(G\)-equivariant spaces (\(G\) a finite group) and motivic spaces over
@@ -352,12 +386,13 @@
           </div>
         </li>
         <li>
-          <button class="paper-collapsible">
-            Unstable étale motives
-            <a href="https://arxiv.org/abs/2507.20320">(Arxiv)</a>
-            <a href="./papers/etale.pdf">(PDF)</a>
-          </button>
-          <div class="paper-content">
+          <h3 class="paper-title">Unstable étale motives</h3>
+          <div class="paper-links">
+            <a href="https://arxiv.org/abs/2507.20320">arXiv</a>
+            <a href="./papers/etale.pdf">PDF</a>
+            <button type="button" class="abstract-toggle" aria-controls="abstract-etale" aria-expanded="false" hidden>Abstract</button>
+          </div>
+          <div class="paper-content" id="abstract-etale">
             <p>
               We prove a rigidity result for certain \(p\)-complete étale \(\mathbb{A}^1\)-invariant
               sheaves of anima over a qcqs finite-dimensional base scheme \(S\) of bounded
@@ -375,12 +410,13 @@
           </div>
         </li>
         <li>
-          <button class="paper-collapsible">
-            The pro-Nisnevich topology
-            <a href="https://arxiv.org/abs/2404.17314">(Arxiv)</a>
-            <a href="./papers/pronisnevich.pdf">(PDF)</a>
-          </button>
-          <div class="paper-content">
+          <h3 class="paper-title">The pro-Nisnevich topology</h3>
+          <div class="paper-links">
+            <a href="https://arxiv.org/abs/2404.17314">arXiv</a>
+            <a href="./papers/pronisnevich.pdf">PDF</a>
+            <button type="button" class="abstract-toggle" aria-controls="abstract-pronisnevich" aria-expanded="false" hidden>Abstract</button>
+          </div>
+          <div class="paper-content" id="abstract-pronisnevich">
             <p>
               We construct the pro-Nisnevich topology, an analog of the pro-étale topology. 
               We then show that the Nisnevich \(\infty\)-topos embeds into the pro-Nisnevich \(\infty\)-topos, 
@@ -389,12 +425,13 @@
           </div>
         </li>
         <li>
-          <button class="paper-collapsible">
-            Unstable \(p\)-completion in motivic homotopy theory
-            <a href="https://arxiv.org/abs/2401.17848">(Arxiv)</a>
-            <a href="./papers/pcompletion.pdf">(PDF)</a>
-          </button>
-          <div class="paper-content">
+          <h3 class="paper-title">Unstable \(p\)-completion in motivic homotopy theory</h3>
+          <div class="paper-links">
+            <a href="https://arxiv.org/abs/2401.17848">arXiv</a>
+            <a href="./papers/pcompletion.pdf">PDF</a>
+            <button type="button" class="abstract-toggle" aria-controls="abstract-pcompletion" aria-expanded="false" hidden>Abstract</button>
+          </div>
+          <div class="paper-content" id="abstract-pcompletion">
             <p>
               We define unstable \(p\)-completion in general \(\infty\)-topoi and the unstable motivic homotopy category, 
               and prove that the \(p\)-completion of a nilpotent sheaf or motivic space can be computed on its Postnikov tower. 
@@ -408,100 +445,87 @@
           </div>
         </li>
       </ul>
-      <h2>Miscellaneous</h2>
-      <ul>
+    </section>
+
+    <section class="site-section" aria-labelledby="thesis">
+      <h2 id="thesis">PhD thesis</h2>
+      <h3 class="paper-title">Localization functors in unstable motivic homotopy theory</h3>
+      <div class="paper-links"><a href="./papers/thesis.pdf">PDF</a></div>
+    </section>
+
+    <section class="site-section" aria-labelledby="talks">
+      <h2 id="talks">Talks</h2>
+      <ul class="talk-list" role="list">
         <li>
-          <button class="paper-collapsible">
-            Localization functors in unstable motivic homotopy theory
-            <a href="./papers/thesis.pdf">(PDF)</a>
-            (thesis)
-          </button>
-          <div class="paper-content">
-            <p>
-              My PhD thesis.
-            </p>
-          </div>
+          <time class="talk-date" datetime="2026-12">Dec 2026</time>
+          <span class="talk-title">Étale synthetic deformations</span>
+          <span class="talk-venue">Universität Münster</span>
+        </li>
+        <li>
+          <time class="talk-date" datetime="2026-09">Sep 2026</time>
+          <span class="talk-title">Unstable \(\eta\)-completion and the motivic Eilenberg-Moore spectral sequence</span>
+          <span class="talk-venue">SLMath, Berkeley</span>
+        </li>
+        <li>
+          <time class="talk-date" datetime="2026-06">Jun 2026</time>
+          <span class="talk-title">Étale synthetic deformations</span>
+          <span class="talk-venue"><a href="https://www.math.ku.dk/english/calendar/events/ytm26/">Young topologists meeting, Copenhagen</a></span>
+        </li>
+        <li>
+          <time class="talk-date" datetime="2026-05">May 2026</time>
+          <span class="talk-title">Monadic resolutions for generalized spaces</span>
+          <span class="talk-venue">Universität Regensburg</span>
+        </li>
+        <li>
+          <time class="talk-date" datetime="2026-03">Mar 2026</time>
+          <span class="talk-title">Cdh-local motivic cohomology</span>
+          <span class="talk-venue"><a href="https://www.math-conf.uni-osnabrueck.de/recent-advances-in-motivic-cohomology/">Recent Advances in Motivic Cohomology, Osnabrück</a></span>
+        </li>
+        <li>
+          <time class="talk-date" datetime="2026-02">Feb 2026</time>
+          <span class="talk-title">Monadic resolutions for generalized spaces</span>
+          <span class="talk-venue">Universität Wuppertal</span>
+        </li>
+        <li>
+          <time class="talk-date" datetime="2026-01">Jan 2026</time>
+          <span class="talk-title">Monadic resolutions for generalized spaces</span>
+          <span class="talk-venue">University Copenhagen</span>
+        </li>
+        <li>
+          <time class="talk-date" datetime="2025-07">Jul 2025</time>
+          <span class="talk-title">Étale rigidity for motivic spaces</span>
+          <span class="talk-venue"><a href="https://www.mathematik.tu-darmstadt.de/algebra/forschung_algebra/konferenzen_und_workshops_ag_algebra/konferenz_2025_.en.jsp">Motives and Arithmetic Geometry, Darmstadt</a></span>
+        </li>
+        <li>
+          <time class="talk-date" datetime="2025-06">Jun 2025</time>
+          <span class="talk-title">Canonical resolutions for motivic spaces</span>
+          <span class="talk-venue"><a href="https://www.math-stockholm.se/en/kalender/konferens/ytm2025-1.1350169">Young topologists meeting, Stockholm</a></span>
+        </li>
+        <li>
+          <time class="talk-date" datetime="2025-04">Apr 2025</time>
+          <span class="talk-title">Étale rigidity for motivic spaces</span>
+          <span class="talk-venue">ENS Lyon</span>
+        </li>
+        <li>
+          <time class="talk-date" datetime="2025-04">Apr 2025</time>
+          <span class="talk-title">Étale rigidity for motivic spaces</span>
+          <span class="talk-venue">University of Toronto</span>
+        </li>
+        <li>
+          <time class="talk-date" datetime="2024-06">Jun 2024</time>
+          <span class="talk-title">Proof of the Hopkins-Morel-Hoyois Theorem</span>
+          <span class="talk-venue"><a href="https://iwoat.github.io/school2024">International Workshop on Algebraic Topology, Shanghai</a></span>
+        </li>
+        <li>
+          <time class="talk-date" datetime="2024-02">Feb 2024</time>
+          <span class="talk-title">Unstable \(p\)-completion in motivic homotopy theory <a href="./files/young-hom.pdf">Slides</a></span>
+          <span class="talk-venue"><a href="https://younghomseminar.github.io">YoungHom</a></span>
         </li>
       </ul>
-    </div>
+    </section>
 
-    <!-- Talks -->
-    <div class="floating">
-      <h2>Talks</h2>
-      <table class="styled-talks-table">
-        <tbody>
-          <tr>
-            <td class="date-column">12/26</td>
-            <td><i>Étale synthetic deformations</i></td>
-            <td>University of Münster</td>
-          </tr>
-          <tr>
-            <td class="date-column">09/26</td>
-            <td><i>Unstable \(\eta\)-completion and the motivic Eilenberg-Moore spectral sequence</i></td>
-            <td>SLMath, Berkeley</td>
-          </tr>
-          <tr>
-            <td class="date-column">06/26</td>
-            <td><i>Étale synthetic deformations</i></td>
-            <td><a href="https://www.math.ku.dk/english/calendar/events/ytm26/">Young topologists meeting, Copenhagen</a></td>
-          </tr>
-          <tr>
-            <td class="date-column">05/26</td>
-            <td><i>Monadic resolutions for generalized spaces</i></td>
-            <td>Universität Regensburg</td>
-          </tr>
-          <tr>
-            <td class="date-column">03/26</td>
-            <td><i>Cdh-local motivic cohomology</i></td>
-            <td><a href="https://www.math-conf.uni-osnabrueck.de/recent-advances-in-motivic-cohomology/">Recent Advances in Motivic Cohomology, Osnabrück</a></td>
-          </tr>
-          <tr>
-            <td class="date-column">02/26</td>
-            <td><i>Monadic resolutions for generalized spaces</i></td>
-            <td>Universität Wuppertal</td>
-          </tr>
-          <tr>
-            <td class="date-column">01/26</td>
-            <td><i>Monadic resolutions for generalized spaces</i></td>
-            <td>University Copenhagen</td>
-          </tr>
-          <tr>
-            <td class="date-column">07/25</td>
-            <td><i>Étale rigidity for motivic spaces</i></td>
-            <td><a href="https://www.mathematik.tu-darmstadt.de/algebra/forschung_algebra/konferenzen_und_workshops_ag_algebra/konferenz_2025_.en.jsp">Motives and Arithmetic Geometry, Darmstadt</a></td>
-          </tr>
-          <tr>
-            <td class="date-column">06/25</td>
-            <td><i>Canonical resolutions for motivic spaces</i></td>
-            <td><a href="https://www.math-stockholm.se/en/kalender/konferens/ytm2025-1.1350169">Young topologists meeting, Stockholm</a></td>
-          </tr>
-          <tr>
-            <td class="date-column">04/25</td>
-            <td><i>Étale rigidity for motivic spaces</i></td>
-            <td>ENS Lyon</td>
-          </tr>
-          <tr>
-            <td class="date-column">04/25</td>
-            <td><i>Étale rigidity for motivic spaces</i></td>
-            <td>University of Toronto</td>
-          </tr>
-          <tr>
-            <td class="date-column">06/24</td>
-            <td><i>Proof of the Hopkins-Morel-Hoyois Theorem</i></td>
-            <td><a href="https://iwoat.github.io/school2024">International Workshop on Algebraic Topology, Shanghai</a></td>
-          </tr>
-          <tr>
-            <td class="date-column">02/24</td>
-            <td><i>Unstable \(p\)-completion in motivic homotopy theory</i> <a href="./files/young-hom.pdf">(Slides)</a></td>
-            <td><a href="https://younghomseminar.github.io">YoungHom</a></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <!-- Academic Service -->
-    <div class="floating">
-      <h2>Academic service</h2>
+    <section class="site-section" aria-labelledby="academic-service">
+      <h2 id="academic-service">Academic service</h2>
       I am an organizer of the 
       <a href="https://sites.google.com/view/loopingmainz">Workshop on motivic loop spaces</a> in Mainz. <br/>
       I am an organizer of the 
@@ -510,40 +534,29 @@
       <a href="./files/spherical.pdf">GAUS Junior AG on Maps between spherical group rings</a> in Mainz. <br/>
       I am a co-organizer of the 
       <a href="https://sites.google.com/view/wsumht24/home">winter school on unstable motivic homotopy theory</a> in Mainz. <br/>
-    </div>
+    </section>
 
-    <!-- Impressum -->
-    <div class="floating">
-      <h2>Impressum</h2>
+    <footer class="site-section" aria-labelledby="impressum">
+      <h2 id="impressum">Impressum</h2>
       Angaben gem. § 5 TMG:<br/>
       Klaus Mattis<br/>
       Institut für Mathematik<br/>
       Johannes Gutenberg-Universität<br/>
       Staudingerweg 9<br/>
       55128 Mainz
-    </div>
+    </footer>
+  </main>
 
-  </div>
-
-  <!-- Script for Collapsible Content -->
   <script>
-    // Paper Collapsible
-    const paperCollapsibles = document.querySelectorAll('.paper-collapsible');
-    paperCollapsibles.forEach((coll) => {
-      coll.addEventListener('click', function() {
-        this.classList.toggle('active');
-        const content = this.nextElementSibling;
-        content.style.display = (content.style.display === 'block') ? 'none' : 'block';
-      });
-    });
+    document.querySelectorAll('.abstract-toggle').forEach((button) => {
+      const abstract = document.getElementById(button.getAttribute('aria-controls'));
+      abstract.hidden = true;
+      button.hidden = false;
 
-    // Research Collapsible
-    const researchCollapsibles = document.querySelectorAll('.research-collapsible');
-    researchCollapsibles.forEach((coll) => {
-      coll.addEventListener('click', function() {
-        this.classList.toggle('active');
-        const content = this.nextElementSibling;
-        content.style.display = (content.style.display === 'block') ? 'none' : 'block';
+      button.addEventListener('click', () => {
+        const expanded = button.getAttribute('aria-expanded') === 'true';
+        button.setAttribute('aria-expanded', String(!expanded));
+        abstract.hidden = expanded;
       });
     });
   </script>
